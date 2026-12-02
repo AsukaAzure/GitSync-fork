@@ -37,6 +37,16 @@
 
 GitSync is a cross-platform git client for Android and iOS that aims to simplify the process of syncing a folder between a git remote and a local directory. It works in the background to keep your files synced with a simple one-time setup and a range of options for activating manual syncs.
 
+## Personal Fork
+
+This repository is a **personal fork** of [ViscousPot/GitSync](https://github.com/ViscousPot/GitSync) (`AsukaAzure/GitSync-fork`), used for personal use.
+
+- **All premium features are unlocked** — no paywall, no upsells, no purchase flow.
+- You can add and manage **multiple repositories** with independent credentials and settings.
+- The release builds published from this fork live under the `personal-*` tags.
+
+This fork is **not** affiliated with or endorsed by the original author.
+
 | ![Seamless Git File Sync](https://github.com/ViscousPot/GitSync/blob/main/fastlane/metadata/android/en-GB/images/phoneScreenshots/01.png) | ![Resolve Merge Conflicts on Mobile](https://github.com/ViscousPot/GitSync/blob/main/fastlane/metadata/android/en-GB/images/phoneScreenshots/02.png) | ![Connect any Git Provider](https://github.com/ViscousPot/GitSync/blob/main/fastlane/metadata/android/en-GB/images/phoneScreenshots/03.png) | ![Sync in the Background](https://github.com/ViscousPot/GitSync/blob/main/fastlane/metadata/android/en-GB/images/phoneScreenshots/04.png) | ![Manage it All](https://github.com/ViscousPot/GitSync/blob/main/fastlane/metadata/android/en-GB/images/phoneScreenshots/05.png) | ![Trusted by Developers](https://github.com/ViscousPot/GitSync/blob/main/fastlane/metadata/android/en-GB/images/phoneScreenshots/06.png) |
 |---|---|---|---|---|---|
 
@@ -83,16 +93,6 @@ GitSync is a cross-platform git client for Android and iOS that aims to simplify
 More information can be found at the [wiki](https://gitsync.viscouspotenti.al/wiki)
 <br>
 Give us a ⭐ if you like our work. Much appreciated!
-
-## Personal Fork
-
-This repository is a **personal fork** of [ViscousPot/GitSync](https://github.com/ViscousPot/GitSync) (`AsukaAzure/GitSync-fork`), used for personal use.
-
-- **All premium features are unlocked** — no paywall, no upsells, no purchase flow.
-- You can add and manage **multiple repositories** with independent credentials and settings.
-- The release builds published from this fork live under the `personal-*` tags.
-
-This fork is **not** affiliated with or endorsed by the original author.
 
 ## Support
 
