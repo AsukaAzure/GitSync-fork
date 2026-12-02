@@ -50,6 +50,17 @@ jobs:
       - name: Dependencies
         run: flutter pub get
 
+      - name: Install flutter_rust_bridge_codegen
+        run: cargo install flutter_rust_bridge_codegen --version 2.12.0 --locked
+
+      - name: Install cargo-expand
+        run: cargo install cargo-expand --version 1.0.121 --locked
+
+      - name: Generate Rust bindings
+        run: |
+          flutter_rust_bridge_codegen generate
+          git checkout HEAD -- rust/src/frb_generated.rs
+
       - name: Build APK
         run: flutter build apk --release --target-platform android-arm64
 
