@@ -84,6 +84,16 @@ More information can be found at the [wiki](https://gitsync.viscouspotenti.al/wi
 <br>
 Give us a ⭐ if you like our work. Much appreciated!
 
+## Personal Fork
+
+This repository is a **personal fork** of [ViscousPot/GitSync](https://github.com/ViscousPot/GitSync) (`AsukaAzure/GitSync-fork`), used for personal use.
+
+- **All premium features are unlocked** — no paywall, no upsells, no purchase flow.
+- You can add and manage **multiple repositories** with independent credentials and settings.
+- The release builds published from this fork live under the `personal-*` tags.
+
+This fork is **not** affiliated with or endorsed by the original author.
+
 ## Support
 
 For support, email bugs.viscouspotential@gmail.com or create an issue in this repository.
