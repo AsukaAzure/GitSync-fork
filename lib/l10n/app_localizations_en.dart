@@ -1603,7 +1603,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get submodulesFoundMessage =>
-      'The repository you added contains submodules. Would you like to automatically add them as separate repositories in the app?\n\nThis is a premium feature.';
+      'The repository you added contains submodules. Would you like to automatically add them as separate repositories in the app?';
 
   @override
   String get submodulesFoundAction => 'Add Submodules';

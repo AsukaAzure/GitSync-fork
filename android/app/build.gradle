@@ -66,6 +66,9 @@ android {
             applicationIdSuffix ".dev"
         }
         release {
+            // Personal build: sign with the debug key so CI produces an
+            // installable APK. Re-sign locally with a stable key before installing.
+            signingConfig signingConfigs.debug
             // R8 minify on (with -dontobfuscate in proguard rules) so unused
             // classes — notably Flutter's FlutterPlayStoreSplitApplication and
             // its proprietary play-core deps — get tree-shaken out.

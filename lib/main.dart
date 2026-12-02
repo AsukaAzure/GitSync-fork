@@ -61,7 +61,6 @@ import '../ui/dialog/author_details_prompt.dart' as AuthorDetailsPromptDialog;
 import '../ui/dialog/add_container.dart' as AddContainerDialog;
 import '../ui/dialog/remove_container.dart' as RemoveContainerDialog;
 import '../ui/dialog/rename_container.dart' as RenameContainerDialog;
-import 'package:GitSync/ui/page/unlock_premium.dart';
 import 'ui/dialog/confirm_force_push_pull.dart' as ConfirmForcePushPullDialog;
 import '../ui/dialog/force_push_pull.dart' as ForcePushPullDialog;
 import '../ui/dialog/manual_sync.dart' as ManualSyncDialog;
@@ -916,22 +915,12 @@ class _MyHomePageState extends ConsumerState<MyHomePage> with WidgetsBindingObse
     },
   );
 
-  late final _restorableUnlockPremium = RestorableRouteFuture<bool?>(
-    onPresent: (navigator, arguments) {
-      return navigator.restorablePush(createUnlockPremiumRoute, arguments: arguments);
-    },
-    onComplete: (result) {
-      reloadAll();
-    },
-  );
-
   @override
   String get restorationId => 'homepage';
   @override
   void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
     registerForRestoration(_restorableGlobalSettings, global_settings_main);
     registerForRestoration(_restorableOnboardingSetup, onboarding_setup);
-    registerForRestoration(_restorableUnlockPremium, unlock_premium);
     registerForRestoration(mergeConflictVisible, 'mergeConflictVisible');
   }
 
@@ -1268,19 +1257,6 @@ class _MyHomePageState extends ConsumerState<MyHomePage> with WidgetsBindingObse
       _tabIndex.value = 0;
       _pageController.animateToPage(0, duration: Duration(milliseconds: 300), curve: Curves.easeInOut);
     };
-
-    initAsync(() async {
-      if (premiumManager.hasPremiumNotifier.value == false) {
-        await premiumManager.cullNonPremium();
-        await reloadAll();
-      }
-    });
-
-    premiumManager.hasPremiumNotifier.addListener(() async {
-      if (premiumManager.hasPremiumNotifier.value == false && await premiumManager.cullNonPremium()) {
-        await reloadAll();
-      }
-    });
 
     FlutterBackgroundService().on(GitsyncService.MERGE_COMPLETE).listen((event) async {
       Navigator.of(context).canPop() ? Navigator.pop(context) : null;
@@ -2019,23 +1995,8 @@ class _MyHomePageState extends ConsumerState<MyHomePage> with WidgetsBindingObse
                   featureRows: [
                     ShowcaseFeatureRow(icon: FontAwesomeIcons.solidFolderOpen, text: context.t.showcaseAddMoreFeatureSwitch),
                     ShowcaseFeatureRow(icon: FontAwesomeIcons.squarePen, text: context.t.showcaseAddMoreFeatureManage),
-                    ShowcaseFeatureRow(icon: FontAwesomeIcons.solidGem, text: context.t.showcaseAddMoreFeaturePremium),
                   ],
                 ),
-                customTooltipActions: [
-                  TooltipActionButton(
-                    backgroundColor: context.colours.secondaryInfo,
-                    textStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: textSM, color: context.colours.primaryLight),
-                    leadIcon: ActionButtonIcon(
-                      icon: FaIcon(FontAwesomeIcons.solidFileLines, color: context.colours.primaryLight, size: textSM),
-                    ),
-                    name: context.t.learnMore.toUpperCase(),
-                    onTap: () => launchUrl(Uri.parse(premiumDocsLink)),
-                    type: null,
-                    borderRadius: BorderRadius.all(cornerRadiusMD),
-                    padding: EdgeInsets.symmetric(horizontal: spaceMD, vertical: spaceXS),
-                  ),
-                ],
                 child: ProviderBuilder<List<String>>(
                   provider: repoNamesProvider,
                   builder: (context, repoNamesAsync) => Container(
@@ -2055,23 +2016,6 @@ class _MyHomePageState extends ConsumerState<MyHomePage> with WidgetsBindingObse
                                     padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: spaceXS, vertical: spaceXS)),
                                   ),
                                   onPressed: () async {
-                                    if (demo) {
-                                      final result = await Navigator.of(context, rootNavigator: true).push(createUnlockPremiumRoute(context, {}));
-                                      if (result == true) {
-                                        if (mounted) setState(() {});
-                                      }
-                                    }
-
-                                    if (premiumManager.hasPremiumNotifier.value != true) {
-                                      final result = await Navigator.of(context, rootNavigator: true).push(createUnlockPremiumRoute(context, {}));
-                                      if (result == true) {
-                                        if (mounted) setState(() {});
-                                        await addRepo();
-                                      }
-                                      if (mounted) setState(() {});
-                                      return;
-                                    }
-
                                     if (repoNamesAsync.valueOrNull!.length == 1 || repoSettingsExpanded) {
                                       addRepo();
                                       return;
@@ -2093,19 +2037,14 @@ class _MyHomePageState extends ConsumerState<MyHomePage> with WidgetsBindingObse
                                   },
                                   child: Row(
                                     children: [
-                                      ValueListenableBuilder(
-                                        valueListenable: premiumManager.hasPremiumNotifier,
-                                        builder: (context, hasPremium, child) => FaIcon(
-                                          hasPremium == true
-                                              ? (repoNamesAsync.valueOrNull!.length == 1 || repoSettingsExpanded
-                                                    ? FontAwesomeIcons.solidSquarePlus
-                                                    : FontAwesomeIcons.ellipsis)
-                                              : FontAwesomeIcons.solidGem,
-                                          color: repoNamesAsync.valueOrNull!.length == 1 || repoSettingsExpanded
-                                              ? context.colours.tertiaryPositive
-                                              : context.colours.secondaryLight,
-                                          size: textLG,
-                                        ),
+                                      FaIcon(
+                                        repoNamesAsync.valueOrNull!.length == 1 || repoSettingsExpanded
+                                            ? FontAwesomeIcons.solidSquarePlus
+                                            : FontAwesomeIcons.ellipsis,
+                                        color: repoNamesAsync.valueOrNull!.length == 1 || repoSettingsExpanded
+                                            ? context.colours.tertiaryPositive
+                                            : context.colours.secondaryLight,
+                                        size: textLG,
                                       ),
                                       repoNamesAsync.valueOrNull!.length != 1
                                           ? SizedBox.shrink()
@@ -4312,10 +4251,6 @@ class _MyHomePageState extends ConsumerState<MyHomePage> with WidgetsBindingObse
                                                                 ShowcaseFeatureRow(
                                                                   icon: FontAwesomeIcons.barsStaggered,
                                                                   text: context.t.showcaseAutoSyncFeatureQuick,
-                                                                ),
-                                                                ShowcaseFeatureRow(
-                                                                  icon: FontAwesomeIcons.solidGem,
-                                                                  text: context.t.showcaseAutoSyncFeaturePremium,
                                                                 ),
                                                               ],
                                                             ),
